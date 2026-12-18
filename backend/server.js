@@ -16,6 +16,18 @@ app.get('/', (req, res) => {
 
 app.use('/api/tasks', require('./routes/taskRoutes'));
 
+app.use((error, req, res, next) => {
+    if (res.headersSent) {
+        return next(error);
+    }
+
+    console.error('Unhandled API error:', error);
+
+    const status = error.status === 400 ? 400 : 500;
+    const message = status === 400 ? 'Invalid request' : 'Internal server error';
+    res.status(status).json({ message });
+});
+
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log('MongoDB Connected');
@@ -24,6 +36,7 @@ mongoose.connect(process.env.MONGO_URI)
             console.log('Server running on port 5000');
         });
     })
-    .catch(error => {
-        console.log('MongoDB Error:', error.message);
+    .catch(() => {
+        console.error('MongoDB connection failed. Server was not started. Check the database service and MONGO_URI configuration.');
+        process.exit(1);
     });
