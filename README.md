@@ -42,11 +42,11 @@ TaskFlow is a task management web application built using the MERN stack. It hel
 
 TaskFlow follows a client-server architecture.
 
-1. React provides the user interface.
-2. The frontend communicates with the backend using HTTP requests.
-3. Express.js handles API requests and routes.
-4. Mongoose manages database operations.
-5. MongoDB stores task information.
+- React provides the user interface.
+- The frontend communicates with the backend using HTTP requests.
+- Express.js handles API requests and routes.
+- Mongoose manages database operations.
+- MongoDB stores task information.
 
 **Request Flow:**
 
@@ -62,19 +62,30 @@ taskflow/
 │   ├── routes/
 │   │   └── taskRoutes.js
 │   ├── server.js
-<<<<<<< HEAD
 │   └── package.json
-=======
-│   ├── package.json
-│   └── .gitignore
->>>>>>> f496fb8 (Add assessment screenshots and update README)
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
 │   └── package.json
-<<<<<<< HEAD
+├── screenshots/
+│   ├── 01_Architecture_Review_Overview.png
+│   ├── 01_Architecture_Review_Overview1.png
+│   ├── 01_Architecture_Review_Overview2.png
+│   ├── 01_Architecture_Review_Overview3.png
+│   ├── 02_Architecture_Review_Improvements.png
+│   ├── 02_Architecture_Review_Improvements1.png
+│   ├── 04_Backend_API_Review.png
+│   ├── 04_Backend_API_Review1.png
+│   ├── 04_Backend_API_Review2.png
+│   ├── 05_CodeZero_Task_Tree.png
+│   ├── 06_Backend_Syntax_Verification.png
+│   ├── 07_Backend_Running.png
+│   ├── 08_API_Validation.png
+│   ├── add-task.png
+│   ├── dashboard.png
+│   └── edit-task.png
 ├── .gitignore
 └── README.md
 ```
@@ -82,15 +93,6 @@ taskflow/
 The actual backend `.env` file is local configuration and is excluded from Git.
 
 ## 6. Installation and Setup
-=======
-├── screenshots/
-└── README.md
-```
-
-**Note:** The backend `.env` file contains the MongoDB connection string. It is stored locally and excluded from Git.
-
-## Installation and Setup
->>>>>>> f496fb8 (Add assessment screenshots and update README)
 
 ### Prerequisites
 
@@ -209,34 +211,53 @@ CodeZero assisted in implementing backend improvements, including:
 
 **Files modified:** `backend/routes/taskRoutes.js` and `backend/server.js`.
 
-<<<<<<< HEAD
 ## 10. Current Limitations
 
 - Task due dates are supported by the database model but are not currently exposed in the frontend.
 - Some dashboard sections are placeholders and can be expanded in future versions.
 - Automated backend test coverage can be improved.
 
-## 11. Future Improvements
-=======
-## Screenshots
-
-Add the screenshots captured during development to the `screenshots` folder.
+## 11. Screenshots
 
 ### TaskFlow Dashboard
 
 [View TaskFlow Dashboard](screenshots/dashboard.png)
 
+### Add Task
+
+[View Add Task Screenshot](screenshots/add-task.png)
+
+### Edit Task
+
+[View Edit Task Screenshot](screenshots/edit-task.png)
+
 ### CodeZero Architecture Review
 
 [View Architecture Review](screenshots/01_Architecture_Review_Overview.png)
 
-### CodeZero Backend API Review
+[View Architecture Review Details 1](screenshots/01_Architecture_Review_Overview1.png)
+
+[View Architecture Review Details 2](screenshots/01_Architecture_Review_Overview2.png)
+
+[View Architecture Review Details 3](screenshots/01_Architecture_Review_Overview3.png)
+
+### Architecture Improvements
+
+[View Architecture Improvements](screenshots/02_Architecture_Review_Improvements.png)
+
+[View Architecture Improvements Details](screenshots/02_Architecture_Review_Improvements1.png)
+
+### Backend API Review
 
 [View Backend API Review](screenshots/04_Backend_API_Review.png)
 
+[View Backend API Review Details 1](screenshots/04_Backend_API_Review1.png)
+
+[View Backend API Review Details 2](screenshots/04_Backend_API_Review2.png)
+
 ### CodeZero Backend Hardening
 
-[View Architecture Improvements](screenshots/02_Architecture_Review_Improvements.png)
+[View CodeZero Task Tree](screenshots/05_CodeZero_Task_Tree.png)
 
 ### Backend Verification
 
@@ -248,8 +269,7 @@ Add the screenshots captured during development to the `screenshots` folder.
 
 [View API Validation](screenshots/08_API_Validation.png)
 
-## Future Improvements
->>>>>>> f496fb8 (Add assessment screenshots and update README)
+## 12. Future Improvements
 
 - Add user authentication and authorization.
 - Add task due-date management.
@@ -257,10 +277,8 @@ Add the screenshots captured during development to the `screenshots` folder.
 - Improve automated backend testing.
 - Add deployment and production configuration.
 
-## 12. GitHub Repository
+## 13. GitHub Repository
 
 [TaskFlow – GitHub Repository](https://github.com/andelikhitha/taskflow)
 
----
-
-**Developed as a MERN Stack Software Developer Intern practical assessment.**
+Developed as a MERN Stack Software Developer Intern practical assessment.
