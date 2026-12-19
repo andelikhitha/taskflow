@@ -62,13 +62,19 @@ taskflow/
 │   ├── routes/
 │   │   └── taskRoutes.js
 │   ├── server.js
+<<<<<<< HEAD
 │   └── package.json
+=======
+│   ├── package.json
+│   └── .gitignore
+>>>>>>> f496fb8 (Add assessment screenshots and update README)
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
 │   └── package.json
+<<<<<<< HEAD
 ├── .gitignore
 └── README.md
 ```
@@ -76,6 +82,15 @@ taskflow/
 The actual backend `.env` file is local configuration and is excluded from Git.
 
 ## 6. Installation and Setup
+=======
+├── screenshots/
+└── README.md
+```
+
+**Note:** The backend `.env` file contains the MongoDB connection string. It is stored locally and excluded from Git.
+
+## Installation and Setup
+>>>>>>> f496fb8 (Add assessment screenshots and update README)
 
 ### Prerequisites
 
@@ -194,6 +209,7 @@ CodeZero assisted in implementing backend improvements, including:
 
 **Files modified:** `backend/routes/taskRoutes.js` and `backend/server.js`.
 
+<<<<<<< HEAD
 ## 10. Current Limitations
 
 - Task due dates are supported by the database model but are not currently exposed in the frontend.
@@ -201,6 +217,39 @@ CodeZero assisted in implementing backend improvements, including:
 - Automated backend test coverage can be improved.
 
 ## 11. Future Improvements
+=======
+## Screenshots
+
+Add the screenshots captured during development to the `screenshots` folder.
+
+### TaskFlow Dashboard
+
+[View TaskFlow Dashboard](screenshots/dashboard.png)
+
+### CodeZero Architecture Review
+
+[View Architecture Review](screenshots/01_Architecture_Review_Overview.png)
+
+### CodeZero Backend API Review
+
+[View Backend API Review](screenshots/04_Backend_API_Review.png)
+
+### CodeZero Backend Hardening
+
+[View Architecture Improvements](screenshots/02_Architecture_Review_Improvements.png)
+
+### Backend Verification
+
+[View Backend Syntax Verification](screenshots/06_Backend_Syntax_Verification.png)
+
+[View Backend Running](screenshots/07_Backend_Running.png)
+
+### API Validation
+
+[View API Validation](screenshots/08_API_Validation.png)
+
+## Future Improvements
+>>>>>>> f496fb8 (Add assessment screenshots and update README)
 
 - Add user authentication and authorization.
 - Add task due-date management.
