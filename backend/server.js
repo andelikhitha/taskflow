@@ -1,3 +1,5 @@
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 require('dotenv').config();
 
@@ -25,6 +27,7 @@ app.use((error, req, res, next) => {
 
     const status = error.status === 400 ? 400 : 500;
     const message = status === 400 ? 'Invalid request' : 'Internal server error';
+
     res.status(status).json({ message });
 });
 
