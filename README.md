@@ -2,22 +2,19 @@
 
 ## 1. Project Overview
 
-TaskFlow is a task management web application built using the MERN stack. It allows users to create, manage, update, delete, and track their daily tasks through a simple and user-friendly interface.
-
-The application provides task organization, priority management, search, filtering, dashboard statistics, and theme customization.
+TaskFlow is a task management web application built using the MERN stack. It helps users create, manage, update, delete, and track their daily tasks through a simple interface.
 
 ## 2. Features
 
-- Create new tasks with title, description, and priority.
-- Edit existing tasks.
-- Delete tasks.
-- Update task status: Pending, In Progress, and Completed.
+- Create, edit, and delete tasks.
 - Set task priorities: High, Medium, and Low.
+- Track task status: Pending, In Progress, and Completed.
 - Search and filter tasks.
-- View dashboard task statistics.
-- Switch between available themes.
+- Dashboard with task statistics.
+- Light, dark, and midnight themes.
 - Store theme preferences using browser local storage.
-- Validate API inputs and handle errors safely.
+- Store task information in MongoDB Atlas.
+- Backend input validation and error handling.
 
 ## 3. Technologies Used
 
@@ -26,7 +23,6 @@ The application provides task organization, priority management, search, filteri
 - Vite
 - JavaScript
 - CSS
-- HTML
 
 **Backend**
 - Node.js
@@ -40,7 +36,7 @@ The application provides task organization, priority management, search, filteri
 - Visual Studio Code
 - Git and GitHub
 - CodeZero VS Code Extension
-- PowerShell for API testing
+- PowerShell
 
 ## 4. Application Architecture
 
@@ -52,7 +48,7 @@ TaskFlow follows a client-server architecture.
 4. Mongoose manages database operations.
 5. MongoDB stores task information.
 
-### Request Flow
+**Request Flow:**
 
 React Frontend → Express API → Mongoose Model → MongoDB Database
 
@@ -66,19 +62,18 @@ taskflow/
 │   ├── routes/
 │   │   └── taskRoutes.js
 │   ├── server.js
-│   ├── package.json
-│   ├── package-lock.json
-│   └── .env.example
+│   └── package.json
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
-│   ├── package.json
-│   └── package-lock.json
+│   └── package.json
 ├── .gitignore
 └── README.md
 ```
+
+The actual backend `.env` file is local configuration and is excluded from Git.
 
 ## 6. Installation and Setup
 
@@ -102,16 +97,13 @@ cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder using `.env.example` as a reference.
-
-Add your own MongoDB connection details:
+Create a `.env` file inside the backend folder:
 
 ```env
-PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Never upload your actual `.env` file or database credentials to GitHub.
+Use your own MongoDB Atlas connection string. Never commit the `.env` file or database credentials.
 
 Start the backend:
 
@@ -158,17 +150,16 @@ Base URL: `http://localhost:5000/api/tasks`
 
 ## 8. Testing and Verification
 
-The following checks were performed:
+The following checks were performed during development:
 
-- Node.js syntax checks for backend files.
-- Task creation through the API.
-- Blank-title validation.
-- Invalid MongoDB ID validation.
-- Partial task updates.
-- Rejection of unsupported-only update fields.
-- Task deletion.
-- Frontend task management workflow checks.
-- GET API verification with MongoDB data.
+- Verified MongoDB Atlas connection.
+- Checked backend startup.
+- Tested invalid task title handling (HTTP 400).
+- Tested invalid task ID handling (HTTP 400).
+- Tested unsupported update field handling (HTTP 400).
+- Tested partial task updates.
+- Checked JavaScript syntax for backend files.
+- Tested frontend task management workflows.
 
 Both backend syntax checks completed successfully.
 
@@ -178,34 +169,36 @@ The CodeZero VS Code extension was used during development to review and improve
 
 ### Activity 1: Application Architecture Review
 
-- Analyzed frontend and backend structure.
-- Reviewed API communication and database integration.
-- Identified areas for improvement.
+CodeZero analyzed the frontend, backend, database model, API communication, and project structure.
+
+**Outcome:** Understood the application architecture and identified areas for improvement.
 
 ### Activity 2: Backend API Review
 
-- Reviewed CRUD operations.
-- Identified validation and error-handling improvements.
-- Reviewed MongoDB ObjectId handling and update behavior.
+CodeZero reviewed the CRUD endpoints, request validation, MongoDB ID handling, and error handling.
+
+**Outcome:** Identified improvements related to input validation, update restrictions, and API error responses.
 
 ### Activity 3: Backend Hardening
 
-- Improved task input validation.
-- Added MongoDB ObjectId validation.
-- Restricted updates to approved fields.
+CodeZero assisted in implementing backend improvements, including:
+
+- Task title validation.
+- MongoDB ObjectId validation.
+- Allowlisting permitted update fields.
+- Preserving partial PUT updates.
 - Improved API error responses.
-- Improved MongoDB startup failure handling.
+- MongoDB startup failure handling.
 
-### Independent Verification
+**Independent verification:** Reviewed the modified backend files, ran Node.js syntax checks, and manually tested API validation responses.
 
-Reviewed the generated code, ran Node.js syntax checks, and manually tested important API operations.
-
-CodeZero assisted with code analysis and implementation, while the changes were reviewed and tested independently.
+**Files modified:** `backend/routes/taskRoutes.js` and `backend/server.js`.
 
 ## 10. Current Limitations
 
 - Task due dates are supported by the database model but are not currently exposed in the frontend.
 - Some dashboard sections are placeholders and can be expanded in future versions.
+- Automated backend test coverage can be improved.
 
 ## 11. Future Improvements
 
