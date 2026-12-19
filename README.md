@@ -1,8 +1,10 @@
-# TaskFlow – Task Management Application
+# TaskFlow – MERN Task Management Application
 
-TaskFlow is a MERN stack task management application that helps users organize, track, and manage their daily tasks through a simple and interactive interface.
+## 1. Project Overview
 
-## Features
+TaskFlow is a task management web application built using the MERN stack. It helps users create, manage, update, delete, and track their daily tasks through a simple interface.
+
+## 2. Features
 
 - Create, edit, and delete tasks.
 - Set task priorities: High, Medium, and Low.
@@ -10,10 +12,11 @@ TaskFlow is a MERN stack task management application that helps users organize, 
 - Search and filter tasks.
 - Dashboard with task statistics.
 - Light, dark, and midnight themes.
+- Store theme preferences using browser local storage.
 - Store task information in MongoDB Atlas.
 - Backend input validation and error handling.
 
-## Technologies Used
+## 3. Technologies Used
 
 **Frontend**
 - React.js
@@ -24,27 +27,32 @@ TaskFlow is a MERN stack task management application that helps users organize, 
 **Backend**
 - Node.js
 - Express.js
-- Mongoose
 
 **Database**
 - MongoDB Atlas
+- Mongoose
 
 **Development Tools**
 - Visual Studio Code
 - Git and GitHub
 - CodeZero VS Code Extension
+- PowerShell
 
-## Application Architecture
+## 4. Application Architecture
 
-The application follows a client-server architecture.
+TaskFlow follows a client-server architecture.
 
-1. The user interacts with the React frontend.
-2. The frontend sends HTTP requests to the Express backend.
-3. Express routes process the API requests.
-4. Mongoose communicates with MongoDB Atlas.
-5. The backend returns JSON responses to the frontend.
+1. React provides the user interface.
+2. The frontend communicates with the backend using HTTP requests.
+3. Express.js handles API requests and routes.
+4. Mongoose manages database operations.
+5. MongoDB stores task information.
 
-## Project Structure
+**Request Flow:**
+
+React Frontend → Express API → Mongoose Model → MongoDB Database
+
+## 5. Project Structure
 
 ```text
 taskflow/
@@ -54,33 +62,35 @@ taskflow/
 │   ├── routes/
 │   │   └── taskRoutes.js
 │   ├── server.js
-│   ├── package.json
-│   └── .env
+│   └── package.json
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
 │   └── package.json
+├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+The actual backend `.env` file is local configuration and is excluded from Git.
+
+## 6. Installation and Setup
 
 ### Prerequisites
 
 - Node.js and npm
-- MongoDB Atlas account
-- Visual Studio Code
+- MongoDB Atlas account or MongoDB connection
+- Git
 
-### 1. Clone the repository
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/andelikhitha/taskflow.git
 cd taskflow
 ```
 
-### 2. Configure the backend
+### Step 2: Setup the backend
 
 ```bash
 cd backend
@@ -93,21 +103,19 @@ Create a `.env` file inside the backend folder:
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Use your own MongoDB Atlas connection string. Never commit the `.env` file.
+Use your own MongoDB Atlas connection string. Never commit the `.env` file or database credentials.
 
-### 3. Start the backend
+Start the backend:
 
 ```bash
 npm start
 ```
 
-Backend runs at:
+Backend URL: `http://localhost:5000`
 
-`http://localhost:5000`
+### Step 3: Setup the frontend
 
-### 4. Start the frontend
-
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd frontend
@@ -115,32 +123,32 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+Open the Vite development URL displayed in the terminal, usually:
 
 `http://localhost:5173`
 
-## API Endpoints
+## 7. API Endpoints
 
 Base URL: `http://localhost:5000/api/tasks`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Retrieve all tasks |
-| POST | `/` | Create a new task |
+| GET | `/` | Fetch all tasks |
+| POST | `/` | Create a task |
 | PUT | `/:id` | Update a task |
 | DELETE | `/:id` | Delete a task |
 
-### Backend Validation
+### API Validation
 
-- Validates task titles.
-- Checks MongoDB ObjectId format.
-- Restricts updates to approved fields.
-- Supports partial task updates.
-- Validates task status and priority using the Mongoose schema.
-- Returns appropriate HTTP status codes for invalid requests and missing tasks.
-- Handles database and server errors with client-safe messages.
+- Task titles must be non-empty strings.
+- MongoDB ObjectIds are validated.
+- Updates are restricted to approved task fields.
+- Partial PUT updates are supported.
+- Invalid requests return appropriate error responses.
+- Missing tasks return a 404 response.
+- Internal errors do not expose database details to clients.
 
-## Testing and Verification
+## 8. Testing and Verification
 
 The following checks were performed during development:
 
@@ -149,10 +157,13 @@ The following checks were performed during development:
 - Tested invalid task title handling (HTTP 400).
 - Tested invalid task ID handling (HTTP 400).
 - Tested unsupported update field handling (HTTP 400).
+- Tested partial task updates.
 - Checked JavaScript syntax for backend files.
-- Tested the frontend task management workflows.
+- Tested frontend task management workflows.
 
-## CodeZero AI-Assisted Development
+Both backend syntax checks completed successfully.
+
+## 9. CodeZero and AI-Assisted Development
 
 The CodeZero VS Code extension was used during development to review and improve the application.
 
@@ -183,15 +194,24 @@ CodeZero assisted in implementing backend improvements, including:
 
 **Files modified:** `backend/routes/taskRoutes.js` and `backend/server.js`.
 
-## Future Improvements
+## 10. Current Limitations
+
+- Task due dates are supported by the database model but are not currently exposed in the frontend.
+- Some dashboard sections are placeholders and can be expanded in future versions.
+- Automated backend test coverage can be improved.
+
+## 11. Future Improvements
 
 - Add user authentication and authorization.
-- Add task due-date reminders.
+- Add task due-date management.
+- Add reminders and notifications.
 - Improve automated backend testing.
-- Add task categories and additional reporting features.
+- Add deployment and production configuration.
 
-## Author
+## 12. GitHub Repository
 
-Developed as part of the Frigga Cloud Labs Software Developer Intern practical assessment.
+[TaskFlow – GitHub Repository](https://github.com/andelikhitha/taskflow)
 
-GitHub: https://github.com/andelikhitha/taskflow
+---
+
+**Developed as a MERN Stack Software Developer Intern practical assessment.**
